@@ -48,9 +48,10 @@ function crd_to_json_schema() {
 
 function write_schema() {
   sponge "master-standalone/${1}"
-  # Only CRDs with a spec get strict spec properties; adding a null spec to
-  # schemas without one (e.g. VolumeSnapshotClass) makes kubeconform reject them.
-  jq 'def strictify: . + if .type == "object" and has("properties") then {additionalProperties: false} + {properties: (({} + .properties) | map_values(strictify))} else null end; if .properties.spec then . * {properties: {spec: .properties.spec | strictify}} else . end' "master-standalone/${1}" | sponge "master-standalone-strict/${1}"
+  # CRDs with a spec get strict spec properties. CRDs without one (e.g.
+  # VolumeSnapshotClass keeps its fields at the top level) get strict top-level
+  # properties instead; adding a null spec makes kubeconform reject the schema.
+  jq 'def strictify: . + if .type == "object" and has("properties") then {additionalProperties: false} + {properties: (({} + .properties) | map_values(strictify))} else null end; if .properties.spec then . * {properties: {spec: .properties.spec | strictify}} else strictify end' "master-standalone/${1}" | sponge "master-standalone-strict/${1}"
 }
 
 crd_to_json_schema actions-runner-controller https://github.com/actions/actions-runner-controller/releases/download/gha-runner-scale-set-0.8.1/actions-runner-controller.yaml
