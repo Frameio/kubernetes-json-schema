@@ -215,7 +215,8 @@
         }
       },
       "type": "object",
-      "x-kubernetes-map-type": "atomic"
+      "x-kubernetes-map-type": "atomic",
+      "additionalProperties": false
     },
     "scopeSelector": {
       "description": "ScopeSelector is an optional selector for multiple scopes (e.g. Pods).\nEither one of, or none of, but not both of, Scope or ScopeSelector should be specified.",
@@ -260,7 +261,8 @@
         }
       },
       "type": "object",
-      "x-kubernetes-map-type": "atomic"
+      "x-kubernetes-map-type": "atomic",
+      "additionalProperties": false
     },
     "summary": {
       "description": "PolicyReportSummary provides a summary of results",
@@ -286,9 +288,10 @@
           "type": "integer"
         }
       },
-      "type": "object"
-    },
-    "spec": null
+      "type": "object",
+      "additionalProperties": false
+    }
   },
-  "type": "object"
+  "type": "object",
+  "additionalProperties": false
 }
