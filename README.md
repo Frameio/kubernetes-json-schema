@@ -12,4 +12,4 @@ To regenerate one source only, set `ONLY` to its name, for example `ONLY=kyverno
 
 ## Kyverno
 
-`build.sh` takes the Kyverno CRDs from a pinned release. Keep that version equal to the Kyverno version in production (`Frameio/gitops` `applicationsets/kyverno/*/Chart.yaml`). When Kyverno is upgraded, change the version in `build.sh` and run `ONLY=kyverno ./build.sh` in the same PR. Without the schemas, kubeconform in gitops fails on new Kyverno kinds such as `ValidatingPolicy` and `MutatingPolicy`.
+`build.sh` takes the Kyverno CRDs from a pinned release. Between upgrades, the pin matches the Kyverno app version in production. At upgrade start, move it to the target app version before dev rollout; GitOps `Chart.yaml` files pin a Helm chart version (for example, chart 3.8.2 maps to Kyverno 1.18.2). Regenerate with `ONLY=kyverno ./build.sh`. These schemas let gitops kubeconform validate Kyverno resources.
